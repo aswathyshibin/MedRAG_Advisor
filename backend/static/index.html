@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedRAG Advisor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+    <div class="logo">MedRAG Advisor</div>
+    <ul class="nav-links">
+        <li><a href="#" onclick="showTab('home')">Home</a></li>
+        <li><a href="#" onclick="showTab('assistant')">AI Assistant</a></li>
+        <li><a href="#" onclick="showTab('contact')">Contact</a></li>
+        <li><a href="#" class="logout">Logout</a></li>
+    </ul>
+</nav>
+
+
+<section id="home" class="tab-section active">
+    <div class="hero">
+        <h1>MedRAG Advisor</h1>
+        <p>Offline Medical Protocol Assistant</p>
+        <button onclick="showTab('assistant')">Start Assistant</button>
+    </div>
+</section>
+
+
+<section id="assistant" class="tab-section">
+    <div class="assistant-card">
+        <h2>AI Medical Assistant</h2>
+
+       
+        <textarea id="question"
+                  placeholder="Ask a medical emergency question..."></textarea>
+
+        <button onclick="ask()">Ask Advisor</button>
+
+        <div class="answer-box">
+            <h3>Answer</h3>
+            <div id="answer">Waiting for your question...</div>
+        </div>
+        
+    </div>
+</section>
+
+
+<section id="contact" class="tab-section">
+    <div class="contact-card">
+        <h2>Contact</h2>
+        <p>Project: MedRAG Advisor</p>
+        <p>Domain: Healthcare AI</p>
+        <p>Mode: Fully Offline</p>
+    </div>
+</section>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
