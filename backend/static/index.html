@@ -2,60 +2,202 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MedRAG Advisor</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
+    <!-- Background Animation Elements -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
 
-<nav class="navbar">
-    <div class="logo">MedRAG Advisor</div>
-    <ul class="nav-links">
-        <li><a href="#" onclick="showTab('home')">Home</a></li>
-        <li><a href="#" onclick="showTab('assistant')">AI Assistant</a></li>
-        <li><a href="#" onclick="showTab('contact')">Contact</a></li>
-        <li><a href="#" class="logout">Logout</a></li>
-    </ul>
-</nav>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>MedRAG</span>
+            </div>
+            
+            <div class="user-info" id="user-info-panel" style="display: none;">
+                <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                <div class="details">
+                    <span id="display-username" class="name">Doctor</span>
+                    <span id="user-role-display" class="role">Role</span>
+                </div>
+            </div>
 
+            <ul class="nav-links" id="nav-links">
+                <li id="nav-login"><a href="#" onclick="showTab('login')"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login</span></a></li>
+                <li id="nav-home" style="display:none;"><a href="#" onclick="showTab('home')"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li id="nav-admin" style="display:none;"><a href="#" onclick="showTab('admin-dash')"><i class="fa-solid fa-shield-halved"></i> <span>Admin Dashboard</span></a></li>
+                <li id="nav-hr" style="display:none;"><a href="#" onclick="showTab('hr-dash')"><i class="fa-solid fa-users-gear"></i> <span>HR Dashboard</span></a></li>
+                <li id="nav-assistant" style="display:none;"><a href="#" onclick="showTab('assistant')"><i class="fa-solid fa-robot"></i> <span>AI Assistant</span></a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" class="logout" onclick="logout()"><i class="fa-solid fa-power-off"></i> <span>Logout</span></a></li>
+            </ul>
+        </nav>
 
-<section id="home" class="tab-section active">
-    <div class="hero">
-        <h1>MedRAG Advisor</h1>
-        <p>Offline Medical Protocol Assistant</p>
-        <button onclick="showTab('assistant')">Start Assistant</button>
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Login Section -->
+            <section id="login" class="tab-section active">
+                <div class="glass-card login-card">
+                    <div class="login-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access MedRAG Advisor</p>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username" placeholder="Username" class="form-input">
+                        </div>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Password" class="form-input">
+                        </div>
+                        <button class="btn-primary" onclick="login()" id="btn-login">
+                            <span>Sign In</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Home Section -->
+            <section id="home" class="tab-section">
+                <div class="glass-card hero-card">
+                    <div class="hero-content">
+                        <h1>MedRAG <span>Advisor</span></h1>
+                        <p class="subtitle">Offline Medical Protocol Assistant</p>
+                        <p class="desc">A highly secure, role-based decision support system powered by Retrieval-Augmented Generation (RAG) to provide fast, reliable insights from standard operating procedures.</p>
+                        <button class="btn-primary mt-4" onclick="document.querySelector('#nav-links li:not([style*=\'display: none\'])[id!=\'nav-home\'][id!=\'nav-logout\'] a').click();">
+                            Get Started
+                        </button>
+                    </div>
+                    <div class="hero-graphic">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard -->
+            <section id="admin-dash" class="tab-section">
+                <div class="dashboard-grid">
+                    <div class="glass-card upload-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <h2>SOP Management</h2>
+                        </div>
+                        <p class="card-desc">Upload and manage clinical protocols.</p>
+                        
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="sop-file" accept=".pdf" class="file-input">
+                            <label for="sop-file" class="file-label">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span id="file-name-display">Choose PDF File</span>
+                            </label>
+                            <button class="btn-secondary" onclick="uploadSOP()" id="btn-upload">Upload</button>
+                        </div>
+
+                        <div class="list-container mt-4">
+                            <h3><i class="fa-solid fa-list"></i> Existing SOPs</h3>
+                            <ul id="sop-list" class="styled-list"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card hr-manage-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <h2>HR User Management</h2>
+                        </div>
+                        <p class="card-desc">Create and oversee HR personnel accounts.</p>
+                        
+                        <div class="form-group row-form">
+                            <input type="text" id="hr-username" placeholder="Username" class="form-input">
+                            <input type="password" id="hr-password" placeholder="Password" class="form-input">
+                            <button class="btn-primary" onclick="createHR()" id="btn-create-hr">Create</button>
+                        </div>
+
+                        <div class="list-container mt-4">
+                            <h3><i class="fa-solid fa-users"></i> Existing HR Users</h3>
+                            <ul id="hr-list" class="styled-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HR Dashboard -->
+            <section id="hr-dash" class="tab-section">
+                <div class="dashboard-grid single-col">
+                    <div class="glass-card hr-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <h2>Doctor Management</h2>
+                        </div>
+                        <p class="card-desc">Create secure accounts for medical staff to access the AI Advisor.</p>
+                        
+                        <div class="flex-layout">
+                            <div class="form-panel">
+                                <h3>Add New Doctor</h3>
+                                <div class="form-group">
+                                    <input type="text" id="doc-username" placeholder="Doctor Username" class="form-input">
+                                    <input type="password" id="doc-password" placeholder="Password" class="form-input">
+                                    <button class="btn-primary w-full" onclick="createDoctor()" id="btn-create-doc">Create Account</button>
+                                </div>
+                            </div>
+                            <div class="list-panel">
+                                <h3>Active Doctors</h3>
+                                <div class="list-container full-height">
+                                    <ul id="doc-list" class="styled-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant Section -->
+            <section id="assistant" class="tab-section">
+                <div class="glass-card chat-card">
+                    <div class="chat-header">
+                        <div class="chat-title">
+                            <i class="fa-solid fa-robot"></i>
+                            <div>
+                                <h2>AI Medical Assistant</h2>
+                                <span class="status-indicator"><span class="dot"></span> Online</span>
+                            </div>
+                        </div>
+                        <button class="btn-icon" onclick="clearChat()" title="Clear Chat"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    
+                    <div class="chat-history" id="chat-history">
+                        <div class="message ai-message">
+                            <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="msg-bubble">
+                                Hello Doctor. I am the MedRAG Assistant. You can ask me questions about the clinical SOPs and protocols that have been uploaded. How can I help you today?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <textarea id="question" placeholder="Ask a medical emergency question... (Shift+Enter for newline)" onkeydown="if(event.keyCode===13 && !event.shiftKey) { event.preventDefault(); ask(); }"></textarea>
+                        <button class="btn-send" onclick="ask()" id="btn-ask"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
-</section>
 
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
 
-<section id="assistant" class="tab-section">
-    <div class="assistant-card">
-        <h2>AI Medical Assistant</h2>
-
-       
-        <textarea id="question"
-                  placeholder="Ask a medical emergency question..."></textarea>
-
-        <button onclick="ask()">Ask Advisor</button>
-
-        <div class="answer-box">
-            <h3>Answer</h3>
-            <div id="answer">Waiting for your question...</div>
-        </div>
-        
-    </div>
-</section>
-
-
-<section id="contact" class="tab-section">
-    <div class="contact-card">
-        <h2>Contact</h2>
-        <p>Project: MedRAG Advisor</p>
-        <p>Domain: Healthcare AI</p>
-        <p>Mode: Fully Offline</p>
-    </div>
-</section>
-
-<script src="/static/script.js"></script>
+    <script src="/static/script.js"></script>
 </body>
 </html>

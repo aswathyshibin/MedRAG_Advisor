@@ -8,13 +8,22 @@ embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
+db = None
 
+def load_vector_db():
+    global db
+    import os
+    if os.path.exists("data/vector_store"):
+        db = FAISS.load_local(
+            "data/vector_store",
+            embeddings,
+            allow_dangerous_deserialization=True
+        )
 
-db = FAISS.load_local(
-    "data/vector_store",
-    embeddings,
-    allow_dangerous_deserialization=True
-)
+load_vector_db()
+
+def reload_vector_db():
+    load_vector_db()
 
 
 

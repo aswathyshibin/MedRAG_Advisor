@@ -5,3 +5,7 @@ faiss-cpu
 transformers
 torch
 pydantic
+sqlalchemy
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
